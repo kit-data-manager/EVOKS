@@ -1,8 +1,48 @@
 {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
   "extends": [
     "config:recommended"
   ],
-  "baseBranches": ["development"],
-  "prConcurrentLimit": 20,
-  "prHourlyLimit": 2
+
+  "baseBranches": [
+    "development"
+  ],
+
+  "timezone": "Europe/Berlin",
+
+  "labels": [
+    "dependencies"
+  ],
+
+  "automerge": false,
+
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 10,
+
+  "separateMajorMinor": true,
+
+  "packageRules": [
+    {
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose"
+      ],
+      "groupName": "Docker images"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchManagers": [
+        "pip_requirements",
+        "pep621",
+        "poetry"
+      ],
+      "groupName": "Python dependencies"
+    }
+  ]
 }
