@@ -38,14 +38,13 @@
                         <div class="py-4">
                             <div class="space-y-8 divide-y divide-gray-200">
                                 <div>
-
                                     <div class="flex flex-col">
                                         <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
                                             <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
                                                 <div
                                                     class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-                                                    <table class="min-w-full divide-y divide-gray-200">
-                                                        <form method='POST' action="">{% csrf_token %}
+                                                    <form method='POST' action="">{% csrf_token %}
+                                                        <table class="min-w-full divide-y divide-gray-200">
                                                             <thead class="bg-gray-50">
 
                                                                 <tr>
@@ -68,7 +67,6 @@
                                                             <tbody class="bg-white divide-y divide-gray-200">
                                                                 {% for mem in member_page %}
                                                                 <tr>
-
                                                                     <td class="px-6 py-4 whitespace-nowrap">
                                                                         <div class="flex items-center">
                                                                             <div class="flex-shrink-0 h-10 w-10">
@@ -87,7 +85,6 @@
                                                                             </div>
                                                                         </div>
                                                                     </td>
-
                                                                     <td
                                                                         class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 ">
                                                                         {% if mem == owner %} Owner
@@ -97,28 +94,24 @@
                                                                     {%if session_user == owner %}
                                                                     <td
                                                                         class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-
                                                                         <button type="submit" name="kick"
                                                                             value="{{mem.email}}"
                                                                             class="inline-flex items-center justify-center px-4 py-2 border border-transparent font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:text-sm hidden md:table-cell">
                                                                             Kick
                                                                         </button>
-
                                                                     </td>
                                                                     {%endif%}
                                                                 </tr>
                                                                 {% endfor %}
                                                                 <!-- More people... -->
-
                                                             </tbody>
-                                                        </form>
-                                                    </table>
+                                                        </table>
+                                                    </form>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <form method='POST' action="">{% csrf_token %}
-                                        
                                         <nav class="bg-white px-4 py-3 flex items-center justify-between sm:px-6 mt-5"
                                             aria-label="Pagination">
                                             <div class="hidden sm:block">
@@ -219,11 +212,9 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 {%if session_user == owner %}
                                 <form method='POST' action="">{% csrf_token %}
                                     <div class="grid grid-cols-6 gap-6 mt-5">
-
                                         <div class="col-span-6 sm:col-span-3">
 
                                             
@@ -273,6 +264,7 @@
                                     </div>
                                 </form>
                                 <form method='POST' action="">{% csrf_token %}
+                                </form>
                                 {%endif%}
                             </div>
                          </div>

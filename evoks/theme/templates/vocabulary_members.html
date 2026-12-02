@@ -67,14 +67,9 @@
                                 Settings
                             </a>
                             <main>
-
                                 <div class="py-6">
-
                                     <div class="px-4 sm:px-6 md:px-0">
-                                        
                                         <div class="py-4">
-
-                                            
                                             <div class="flex flex-col">
                                                 <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
                                                     <div
@@ -99,11 +94,9 @@
                                                                             Action
                                                                         </th>
                                                                         {%endif%}
-
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="bg-white divide-y divide-gray-200">
-                                                                    
                                                                     <tr>
                                                                     {% for data in members %}
                                                                         <td class="px-6 py-4 whitespace-nowrap">
@@ -129,15 +122,12 @@
                                                                                 </div>
                                                                             </div>
                                                                         </td>
-
                                                                         <td
                                                                             class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 ">
                                                                 	        {% get_obj_perms data.member for vocabulary as "member_perms" %}
                                                                             {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
 
                                                                             {% if "owner" in vocabulary_perms and data.role != 'Owner' %}
-
-
                                                                             <form action="#" method="post"> {% csrf_token %}
                                                                                 <input hidden value='{% if data.type == 'Profile' %}{{data.email}}{% else %}{{data.name}}{% endif %}' name="nameormail">
                                                                                 <input type="hidden" name="type" value="{{data.type}}">
@@ -147,24 +137,19 @@
                                                                                     <option value="owner" {% if 'owner' in member_perms %} selected {% endif %}>Owner</option>
                                                                                 </select>
                                                                             </form>
-                                                                            
                                                                             {% else %}
-
-                                                                            {% if "owner" in member_perms %} Owner
-                                                                            {% elif "participant" in member_perms %} Member
-                                                                            {% elif "spectator" in member_perms %} Spectator
-                                                                            {% endif %}
-
+                                                                                {% if "owner" in member_perms %} Owner
+                                                                                {% elif "participant" in member_perms %} Member
+                                                                                {% elif "spectator" in member_perms %} Spectator
+                                                                                {% endif %}
                                                                             {% endif %}
                                                                         </td>
-
                                                                         <td
                                                                             class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                                             {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
                                                                             {% if "owner" in vocabulary_perms and data.role != 'Owner' %}
                                                                             <form action="#" method="post"> {% csrf_token %}
                                                                                 <input type="hidden" name="type" value="{{data.type}}">
-
                                                                                 <button type="submit" name="kick-member" value='{% if data.type == 'Profile' %}{{data.email}}{% else %}{{data.name}}{% endif %}'
                                                                                     class="inline-flex items-center justify-center px-4 py-2 border border-transparent font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:text-sm hidden md:table-cell">
                                                                                     Kick
@@ -186,15 +171,10 @@
                                         <!-- /End replace -->
                                     </div>
                                 </div>
-
-
-
                                 <div class="grid grid-cols-6 gap-6 mt-5">
                                     {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
                                     {% if "owner" in vocabulary_perms %}
                                     <div class="col-span-6 sm:col-span-3">
-
-                                        
                                         <div class="bg-white shadow sm:rounded-lg">
                                             <div class="px-4 py-5 sm:p-6">
                                                 <form action="#" method="post"> {% csrf_token %}
@@ -221,8 +201,6 @@
                                     {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
                                     {% if "owner" in vocabulary_perms %}
                                     <div class="col-span-6 sm:col-span-3">
-
-                                        
                                         <div class="bg-white shadow sm:rounded-lg">
                                             <div class="px-4 py-5 sm:p-6">
                                                 <h3 class="text-lg leading-6 font-medium text-gray-900">
@@ -246,12 +224,7 @@
                                     </div>
                                     {%endif%}
                                 </div>
-
-
-
-
                             </main>
-
                         </div>
                         <!-- /End replace -->
                     </div>
