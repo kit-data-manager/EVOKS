@@ -1,4 +1,4 @@
-FROM python:3.9-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 WORKDIR /code
 
@@ -23,8 +23,8 @@ ENV DEBUG="${DEBUG}" \
 COPY . .
 RUN cd evoks/theme/static_src && npm install
 RUN cd /code
-RUN SECRET_KEY=nothing python ./evoks/manage.py tailwind install --no-input;
-RUN SECRET_KEY=nothing python ./evoks/manage.py tailwind build --no-input;
-RUN SECRET_KEY=nothing python ./evoks/manage.py collectstatic --no-input;
+RUN SECRET_KEY=nothing python ./evoks/manage.py tailwind install;
+RUN SECRET_KEY=nothing python ./evoks/manage.py tailwind build;
+RUN SECRET_KEY=nothing python ./evoks/manage.py collectstatic;
 
 CMD ["python", "manage.py", "runserver"]
