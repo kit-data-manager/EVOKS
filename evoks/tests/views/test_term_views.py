@@ -58,8 +58,6 @@ class Vocabulary_views_test(TestCase):
             {'delete-term': ''}
         )
         self.assertTemplateUsed(response, 'term_detail.html')
-        self.assertContains(response, '<option value="en">en</option>', html=True)
-        self.assertContains(response, '<option value="pt_BR">pt_BR</option>', html=True)
 
     def test_delete_term(self):
         response = self.c.post(
@@ -259,13 +257,14 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'uri', 'object': 'https://github.com/'},
+                'type': 'uri', 'object': 'https://github.com/'},
         )
         # edit field
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'https://github.com/', 'key': 'skos:note', 'lang': '',
+            {'obj': 'https://github.com/',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': '',
                 'new-obj': 'https://gitlab.com/', 'obj-type': 'uri', 'obj-datatype': ''},
             follow=True
         )
@@ -279,14 +278,15 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'literal', 'object': 'example label'},
+                'type': 'literal', 'object': 'example label'},
         )
 
         # edit field
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'example label', 'key': 'skos:note', 'lang': '',
+            {'obj': 'example label',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': '',
                 'new-obj': 'example field', 'obj-type': 'literal', 'obj-datatype': ''},
             follow=True
         )
@@ -299,7 +299,8 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'literal', 'object': 'example label', 'lang': 'en'},
+                'type': 'literal', 'object': 'example label',
+                'language': 'en'},
         )
         edit_page = self.c.get(
             '/vocabularies/{0}/terms/{1}'.format(
@@ -307,11 +308,14 @@ class Vocabulary_views_test(TestCase):
         )
         self.assertContains(
             edit_page, '<option value="en" selected>en</option>', html=True)
+        self.assertContains(
+            edit_page, '<option value="pt_BR">pt_BR</option>', html=True)
 
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'example label', 'key': 'skos:note', 'lang': 'en',
+            {'obj': 'example label',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': 'en',
                 'new-obj': 'example label', 'new-lang': 'da',
                 'obj-type': 'literal', 'obj-datatype': ''},
             follow=True
@@ -324,13 +328,15 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'literal', 'object': 'example label', 'lang': 'en'},
+                'type': 'literal', 'object': 'example label',
+                'language': 'en'},
         )
 
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'example label', 'key': 'skos:note', 'lang': 'en',
+            {'obj': 'example label',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': 'en',
                 'new-obj': 'example label', 'new-lang': '////',
                 'obj-type': 'literal', 'obj-datatype': ''},
         )
@@ -342,13 +348,14 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'uri', 'object': 'https://github.com/'},
+                'type': 'uri', 'object': 'https://github.com/'},
         )
         # edit field
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'https://github.com/', 'key': 'skos:note', 'lang': '',
+            {'obj': 'https://github.com/',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': '',
                 'new-obj': 'error', 'obj-type': 'uri', 'obj-datatype': ''},
             follow=True
         )
@@ -360,14 +367,15 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'literal', 'object': 'example label'},
+                'type': 'literal', 'object': 'example label'},
         )
 
         # edit field
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'example label', 'key': 'skos:note', 'lang': '',
+            {'obj': 'example label',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': '',
                 'new-obj': "'''", 'obj-type': 'literal', 'obj-datatype': ''},
             follow=True
         )
@@ -379,14 +387,16 @@ class Vocabulary_views_test(TestCase):
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
             {'create-property': '', 'predicate': 'skos:note',
-                'obj-type': 'literal', 'object': 'example label', 'lang': 'en'},
+                'type': 'literal', 'object': 'example label',
+                'language': 'en'},
         )
 
         # delete field
         response = self.c.post(
             '/vocabularies/{0}/terms/{1}'.format(
                 self.vocabulary.name, self.term.name),
-            {'obj': 'example label', 'key': 'skos:note', 'lang': 'en',
+            {'obj': 'example label',
+                'key': 'http://www.w3.org/2004/02/skos/core#note', 'lang': 'en',
                 'new-obj': '', 'obj-type': 'literal', 'obj-datatype': ''},
             follow=True
         )
