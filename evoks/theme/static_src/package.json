@@ -30,7 +30,7 @@
     "postcss-cli": "^8.3.1",
     "postcss-import": "^14.0.1",
     "postcss-nested": "^5.0.5",
-    "postcss-simple-vars": "^6.0.3",
+    "postcss-simple-vars": "^7.0.0",
     "rimraf": "^3.0.2",
     "tailwindcss": "^2.2"
   }
