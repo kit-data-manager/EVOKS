@@ -14,5 +14,5 @@ coverage
 requests
 unidecode
 gunicorn
-environs==7.4.0
+environs==15.2.0
 prometheus-client
