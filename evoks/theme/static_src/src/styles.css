@@ -1,3 +1,12 @@
+@import "tailwindcss";
+@source "../../templates/**/*.html";
+@source "../../../**/templates/**/*.html";
+
+@theme {
+  --color-regal-blue: #5a243f;
+  --color-test: #E9DFE6;
+}
+
 .bg-pink-500 {
   --tw-bg-opacity: 1;
   background-color: rgba(219, 39, 119, var(--tw-bg-opacity));
@@ -22,11 +31,8 @@
   --tw-bg-opacity: 1;
   background-color: rgba(139, 92, 246, var(--tw-bg-opacity));
 }
+
 .bg-blue-500 {
   --tw-bg-opacity: 1;
   background-color: rgba(59, 130, 246, var(--tw-bg-opacity));
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
