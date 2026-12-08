@@ -24,7 +24,7 @@ class GroupProfileTest(TestCase):
         group = Group.objects.get(name='hey')
         user = User.objects.get(username='tom')
         group.groupprofile.add_user(user)
-        self.assertEquals(group.user_set.get(username='tom'), user)
+        self.assertEqual(group.user_set.get(username='tom'), user)
 
     def test_add_counter(self):
         """Checks if size of groupprofile is correct
