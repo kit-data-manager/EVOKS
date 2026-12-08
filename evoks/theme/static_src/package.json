@@ -36,7 +36,7 @@
   "overrides": {
     "axios": "^1.22.0",
     "ws": "^8.23.1",
-    "send": "^0.19.2",
+    "send": "^1.0.0",
     "serve-static": "^1.16.2",
     "postcss-selector-parser": "^7.0.0"
   }
