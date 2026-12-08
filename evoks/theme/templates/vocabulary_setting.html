@@ -89,7 +89,7 @@
                                                             {% load guardian_tags %}
                                                             {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
                                                                 {% if not "owner" in vocabulary_perms %} disabled=True {% endif%}
-                                                            {% ifequal vocabulary.state "Live" %} checked {% endifequal %}
+                                                            {% if vocabulary.state == "Live" %} checked {% endif %}
                                                                 class="h-4 w-4 mt-0.5 cursor-pointer text-regal-blue border-gray-300 focus:ring-regal-blue"
                                                                 aria-labelledby="privacy-setting-0-label"
                                                                 aria-describedby="privacy-setting-0-description">
@@ -114,7 +114,7 @@
                                                             <input type="radio" name="vocabulary-setting" id='2' onclick="this.form.submit();" 
                                                                 {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
                                                                 {% if not "owner" in vocabulary_perms %} disabled=True {% endif%}
-                                                                value="Review" {% ifequal vocabulary.state "Review" %} checked {% endifequal %}
+                                                                value="Review" {% if vocabulary.state == "Review" %} checked {% endif %}
                                                                 class="h-4 w-4 mt-0.5 cursor-pointer text-regal-blue border-gray-300 focus:ring-regal-blue"
                                                                 aria-labelledby="privacy-setting-1-label"
                                                                 aria-describedby="privacy-setting-1-description">
@@ -137,7 +137,7 @@
                                                             <input type="radio" name="vocabulary-setting" id='3' 
                                                             {% get_obj_perms user for vocabulary as "vocabulary_perms" %}
                                                                 {% if not "owner" in vocabulary_perms %} disabled=True {% endif%}
-                                                            {% ifequal vocabulary.state "Development" %} checked {% endifequal %}
+                                                            {% if vocabulary.state == "Development" %} checked {% endif %}
                                                                 value="Development" onclick="this.form.submit();"
                                                                 class="h-4 w-4 mt-0.5 cursor-pointer text-regal-blue border-gray-300 focus:ring-regal-blue"
                                                                 aria-labelledby="privacy-setting-2-label"
