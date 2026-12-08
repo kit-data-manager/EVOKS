@@ -1,7 +1,7 @@
 Django>=6.1,<6.2
 psycopg2-binary>=2.8
 sty
-django-tailwind>=3.9.1,<4.0
+django-tailwind>=4.6,<4.7
 sparqlwrapper
 django-stubs
 django-environ
@@ -14,5 +14,5 @@ coverage
 requests
 unidecode
 gunicorn
-environs==7.4.0
+environs==15.3.0
 prometheus-client
