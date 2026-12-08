@@ -8,8 +8,8 @@
 #  https://help.github.com/en/articles/about-code-owners
 #
 
-# These owners will be the default owners for everything in the repo.
-* @FelixFrizzy
-* @VolkerHartmann
-* @MaxKabbe
+# All team members of the kit-data-manager/EVOKS repository are code owners for all files in the repository.
+# See: github.com/orgs/kit-data-manager/teams/evoks
+* @kit-data-manager/EVOKS
+
 
