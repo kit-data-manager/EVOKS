@@ -1,6 +1,6 @@
 # EVOKS Migration Guide
 
-If you are already using EVOKS, you must perform the following migration steps before upgrading to SKOSMOS 3.
+If you are already using EVOKS (v0.5.1 or older) with SKOSMOS 2, you must perform the following migration steps before upgrading to SKOSMOS 3.
 
 ## Background
 
