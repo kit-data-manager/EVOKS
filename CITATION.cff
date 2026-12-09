@@ -19,8 +19,8 @@ authors:
 title: "EVOKS"
 type: software
 abstract: EVOKS allows to create, import, edit, curate and publish controlled vocabularies. It uses the SKOS data model and supports RDF/XML and JSON-LD.
-version: 0.9.2
-date-released: 2026-12-09
+version: 0.9.3-SNAPSHOT
+date-released: not released yet!
 doi: 10.5281/zenodo.13784193
 url: "https://github.com/kit-data-manager/EVOKS"
 repository-code: "https://github.com/kit-data-manager/EVOKS"
