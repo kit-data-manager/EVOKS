@@ -31,6 +31,6 @@ class TagTest(TestCase):
         tag = self.tag
         vocabulary = self.vocabulary
         term = self.term
-        self.assertEquals(tag.name, 'yorum')
-        self.assertEquals(vocabulary, tag.vocabulary)
-        self.assertEquals(term, tag.term)
+        self.assertEqual(tag.name, 'yorum')
+        self.assertEqual(vocabulary, tag.vocabulary)
+        self.assertEqual(term, tag.term)
