@@ -30,6 +30,6 @@ class CommentTest(TestCase):
         comment = self.comment
         vocabulary = self.vocabulary
         term = self.term
-        self.assertEquals(comment.text, 'yorum')
-        self.assertEquals(vocabulary, comment.vocabulary)
-        self.assertEquals(term, comment.term)
+        self.assertEqual(comment.text, 'yorum')
+        self.assertEqual(vocabulary, comment.vocabulary)
+        self.assertEqual(term, comment.term)

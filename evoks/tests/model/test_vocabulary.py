@@ -52,7 +52,7 @@ class VocabularyTest(TestCase):
 
     def test_get_name(self):
         vocabulary = self.vocabulary
-        self.assertEquals(vocabulary.get_name(), 'example')
+        self.assertEqual(vocabulary.get_name(), 'example')
 
     def test_validate_prefixes(self):
         vocabulary = self.vocabulary

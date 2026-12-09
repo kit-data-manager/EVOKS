@@ -27,8 +27,8 @@ class NotificationTest(TestCase):
         """
         receiver = self.receiver
         notification = self.notification
-        self.assertEquals(notification.receiver, receiver.profile)
-        self.assertEquals(notification.message, 'error test')
-        self.assertEquals(notification.type, Type.ERROR)
+        self.assertEqual(notification.receiver, receiver.profile)
+        self.assertEqual(notification.message, 'error test')
+        self.assertEqual(notification.type, Type.ERROR)
 
     

@@ -39,9 +39,6 @@ FUSEKI_USER = get_env('FUSEKI_USER', 'admin')
 FUSEKI_PASSWORD = get_env('FUSEKI_PASSWORD', 'insecure_changeme')
 EVOKS_MAIL = get_env('EVOKS_MAIL', 'example@example.de')
 
-DOCKER_BASE_DIR = BASE_DIR.parent
-
-
 FUSEKI_DEV_HOST = 'fuseki-dev'
 FUSEKI_LIVE_HOST = 'fuseki-live'
 
@@ -104,6 +101,7 @@ INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
+    'django.contrib.postgres',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
@@ -205,8 +203,6 @@ LANGUAGE_CODE = 'en-us'
 TIME_ZONE = 'UTC'
 
 USE_I18N = True
-
-USE_L10N = True
 
 USE_TZ = True
 

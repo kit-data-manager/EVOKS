@@ -20,7 +20,7 @@ class ProfileTest(TestCase):
 
     def test_name(self):
         self.user.profile.name = 'tom'
-        self.assertEquals(self.user.profile.name, 'tom')
+        self.assertEqual(self.user.profile.name, 'tom')
 
     def test_verified_false(self):
         self.assertFalse(self.user.profile.verified)
@@ -32,7 +32,7 @@ class ProfileTest(TestCase):
     def test_description(self):
         self.user.profile.description = 'hi'
         self.user.save()
-        self.assertEquals(self.user.profile.description, 'hi')
+        self.assertEqual(self.user.profile.description, 'hi')
 
 
 class RegisteredUsersMetricTest(TestCase):

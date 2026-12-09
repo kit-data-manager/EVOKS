@@ -127,7 +127,7 @@ class Vocabulary_views_test(TestCase):
             {'invite': '', 'email': 'member@example.com'},
             follow=True
         )
-        self.assertEquals(error_response.content, b'already in Vocabulary')
+        self.assertEqual(error_response.content, b'already in Vocabulary')
 
     def test_invite_and_kick_group(self):
         response = self.c.post(
@@ -147,7 +147,7 @@ class Vocabulary_views_test(TestCase):
             {'invite': '', 'email': 'hey'},
             follow=True
         )
-        self.assertEquals(error_response.content, b'already in Vocabulary')
+        self.assertEqual(error_response.content, b'already in Vocabulary')
 
         kick_response = self.c.post(
             '/vocabularies/{0}/members'.format(self.vocabulary.name),

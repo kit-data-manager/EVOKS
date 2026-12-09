@@ -1,15 +1,11 @@
 name: tests
 
 on:
-  push:
-    # branches: [ dependency-updates ]
-  #   branches: [ master, main, development]
-    branches-ignore:
-      - master
+  pull_request:
+    branches: 
       - main
       - development
-  pull_request:
-    branches: [ master, main, development]
+
   workflow_dispatch:
 
 jobs:
@@ -18,14 +14,14 @@ jobs:
 
     services:
       dockerdind:
-        image: docker:20.10.7
+        image: docker:29.10.1
         options: --privileged
         ports:
           - 2375:2375
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -36,7 +32,8 @@ jobs:
           docker compose -f docker-compose.yml -f docker-compose.test.yml up --abort-on-container-exit --exit-code-from web
 
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v7        with:
+        uses: codecov/codecov-action@v7
+        with:
           files: ./coverage.xml
           token: ${{ secrets.CODECOV_TOKEN }}
 
