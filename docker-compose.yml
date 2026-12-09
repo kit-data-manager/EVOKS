@@ -215,7 +215,7 @@ services:
     restart: unless-stopped
     command: >
       /bin/bash -c "export BASEHREFDEV &&
-      chmod +x /home/replace-basehref.sh &&
+      chmod +x /home/*.sh &&
       /home/replace-basehref.sh /var/www/html/config.ttl $$BASEHREFDEV &&
       /home/addTwigFiles.sh &&
       /usr/sbin/apache2ctl -D FOREGROUND"
