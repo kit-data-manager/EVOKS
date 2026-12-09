@@ -35,21 +35,16 @@
                         <h1 class="text-2xl font-semibold text-gray-900">{{team.name}}</h1>
                     </div>
                     <div class="px-4 sm:px-6 md:px-0">
-                        
                         <div class="py-4">
-
-
                             <div class="space-y-8 divide-y divide-gray-200">
                                 <div>
-
-                                    
                                     <div class="flex flex-col">
                                         <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
                                             <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
                                                 <div
                                                     class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
-                                                    <table class="min-w-full divide-y divide-gray-200">
-                                                        <form method='POST' action="">{% csrf_token %}
+                                                    <form method='POST' action="">{% csrf_token %}
+                                                        <table class="min-w-full divide-y divide-gray-200">
                                                             <thead class="bg-gray-50">
 
                                                                 <tr>
@@ -72,7 +67,6 @@
                                                             <tbody class="bg-white divide-y divide-gray-200">
                                                                 {% for mem in member_page %}
                                                                 <tr>
-
                                                                     <td class="px-6 py-4 whitespace-nowrap">
                                                                         <div class="flex items-center">
                                                                             <div class="flex-shrink-0 h-10 w-10">
@@ -91,7 +85,6 @@
                                                                             </div>
                                                                         </div>
                                                                     </td>
-
                                                                     <td
                                                                         class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 ">
                                                                         {% if mem == owner %} Owner
@@ -101,28 +94,24 @@
                                                                     {%if session_user == owner %}
                                                                     <td
                                                                         class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-
                                                                         <button type="submit" name="kick"
                                                                             value="{{mem.email}}"
                                                                             class="inline-flex items-center justify-center px-4 py-2 border border-transparent font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:text-sm hidden md:table-cell">
                                                                             Kick
                                                                         </button>
-
                                                                     </td>
                                                                     {%endif%}
-                                                                    {% endfor %}
                                                                 </tr>
+                                                                {% endfor %}
                                                                 <!-- More people... -->
-
                                                             </tbody>
-                                                        </form>
-                                                    </table>
+                                                        </table>
+                                                    </form>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     <form method='POST' action="">{% csrf_token %}
-                                        
                                         <nav class="bg-white px-4 py-3 flex items-center justify-between sm:px-6 mt-5"
                                             aria-label="Pagination">
                                             <div class="hidden sm:block">
@@ -178,7 +167,7 @@
                                                             <div class="mt-1">
                                                                 <input type="email" name="email" id="email" maxlength="254" required='True'
                                                                     class="shadow-sm focus:ring-gray-500 focus:border-gray-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                                                                    placeholder="ontologyfan@student.kit.edu">
+                                                                    placeholder="ontologyfan@student.kit.edu" />
                                                             </div>
                                                         </div>
                                                         <div class="mt-5">
@@ -207,7 +196,7 @@
                                                             <div class="mt-1">
                                                                 <input type="text" name="description" id="description" maxlength="70"
                                                                     class="shadow-sm focus:ring-gray-500 focus:border-gray-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                                                                    value="{{team.groupprofile.description}}">
+                                                                    value="{{team.groupprofile.description}}" />
                                                             </div>
                                                         </div>
                                                         <div class="mt-5">
@@ -223,13 +212,9 @@
                                         </div>
                                     </div>
                                 </div>
-
-
-
                                 {%if session_user == owner %}
                                 <form method='POST' action="">{% csrf_token %}
                                     <div class="grid grid-cols-6 gap-6 mt-5">
-
                                         <div class="col-span-6 sm:col-span-3">
 
                                             
@@ -277,30 +262,18 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <form method='POST' action="">{% csrf_token %}
-                                    {%endif%}
+                                </form>
+                                <form method='POST' action="">{% csrf_token %}
+                                </form>
+                                {%endif%}
                             </div>
-                            </form>
-                        </div>
+                         </div>
                     </div>
-
-
-
                 </div>
-
-
-
-
-
-
+                <!-- /End replace -->
+            </main>
         </div>
-        <!-- /End replace -->
     </div>
-    </div>
-    </main>
-    </div>
-    </div>
-
 </body>
 <script src="{% static 'js/team_detail.js' %}"></script>
 

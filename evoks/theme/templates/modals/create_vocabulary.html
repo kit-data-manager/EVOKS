@@ -34,7 +34,7 @@
                                                     pattern="[A-Za-z0-9_-]+"
                                                     title="error, only alphanumberic characters, underscore (_) or hyphen (-) allowed (no blanks)"
                                                     class="shadow-sm focus:ring-gray-500 focus:border-gray-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                                                    placeholder="">
+                                                    placeholder="" />
                                             </div>
                                         </div>
 
@@ -43,8 +43,7 @@
                                                 class="block text-sm font-medium text-gray-700">URISpace [Obsolete when importing] Has to be a full valid URL including trailing slash. Example: http://kit.edu/</label>
                                             <div class="mt-1">
                                                 <input type="text" name="urispace" id="text" maxlength="100"
-                                                    class="shadow-sm focus:ring-gray-500 focus:border-gray-500 block w-full sm:text-sm border-gray-300 rounded-md"
-                                                    >
+                                                    class="shadow-sm focus:ring-gray-500 focus:border-gray-500 block w-full sm:text-sm border-gray-300 rounded-md" />
                                             </div>
                                         </div>
 
@@ -68,7 +67,7 @@
                                                                     class="md:text-center relative cursor-pointer bg-white rounded-md font-medium text-regal-blue hover:text-regal-blue focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
                                                                     <span>Upload a file</span>
                                                                     <input id="file-upload" name="file-upload"
-                                                                        type="file" class="sr-only">
+                                                                        type="file" class="sr-only" />
                                                                 </label>
                                                             <p class="pl-1"></p>
                                                         </div>
@@ -82,6 +81,7 @@
                                     </div>
                                 </div>
                             </div>
+                        </form>
                     </div>
                     <div class="mt-5 sm:mt-6 sm:grid sm:grid-cols-2 sm:gap-3 sm:grid-flow-row-dense">
                         <button type="submit" name="create-vocabulary"
@@ -93,13 +93,11 @@
                             Cancel
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </form>
-</div>
-</div>
-</div>
-</div>
-</form>
-
 <script type="text/javascript">
     document.getElementById("create-vocabulary-modal-cancel").addEventListener("click", function (e) {
         document.getElementById("create-vocabulary-modal").classList.toggle("invisible");
