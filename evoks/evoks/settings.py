@@ -77,6 +77,14 @@ TAILWIND_DEV_MODE = False
 
 ALLOWED_HOSTS = ['localhost', 'host.docker.internal', PUBLICURL]
 
+# Comma-separated public origins that may submit CSRF-protected requests,
+# e.g. https://evoks.example.org when TLS terminates at a reverse proxy.
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in get_env('CSRF_TRUSTED_ORIGINS', '').split(',')
+    if origin.strip()
+]
+
 
 LOGIN_REDIRECT_URL = '/vocabularies'
 

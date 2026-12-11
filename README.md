@@ -64,6 +64,8 @@ The main way to install EVOKS and its depending services is to build and run the
 | INSTANCE_NAME     | defaultinstance    | Prefix of docker container names                                                                                           | no                 |   |
 | PROXY_PORT        | 9000               | Port where the proxy is located                                                                                            | no                 |   |
 | PUBLICURL         | localhost          | (public) base URL under which the services will be reached ("http://" resp. "https://" is added automatically)             | no                 |   |
+| DJANGO_DEBUG      | False              | Enables detailed Django error pages; use only temporarily for troubleshooting, never in production                         | only for debugging |   |
+| CSRF_TRUSTED_ORIGINS |                    | Optional comma-separated public origins for HTTPS/reverse-proxy deployments (include scheme, e.g. `https://evoks.example.org`) | only if needed |   |
 | EVOKS_MAIL        | example@example.de | Mailaddress for automatically sending notifications to the instance admin (typically the person who installed the service) | no                 |   |
 | FUSEKI_PASSWORD   | insecure_changeme  | Default fuseki password, change especially if not used locally                                                             | yes                |   |
 | POSTGRES_USER     | postgres           | Default postgres username, change especially if not used locally                                                           | yes                |   |
