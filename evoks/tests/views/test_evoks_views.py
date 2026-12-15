@@ -63,6 +63,22 @@ class EvoksViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'login.html')
 
+    def test_login_with_csrf_checks(self) -> None:
+        c = Client(enforce_csrf_checks=True)
+        response = c.get('/login')
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
+
+        response = c.post(
+            '/login',
+            dict(
+                email='jhon@example.com',
+                password='ok',
+                csrfmiddlewaretoken=c.cookies['csrftoken'].value,
+            )
+        )
+        self.assertEqual(response.status_code, 302)
+
     def test_logout(self) -> None:
         """Successfull logout test
         """
