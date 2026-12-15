@@ -106,6 +106,9 @@ services:
       - fuseki-dev
       - fuseki-live
       - frontnet
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-False}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
     mem_limit: 1024M
     mem_reservation: 128M
     volumes:
@@ -215,7 +218,7 @@ services:
     restart: unless-stopped
     command: >
       /bin/bash -c "export BASEHREFDEV &&
-      chmod +x /home/replace-basehref.sh &&
+      chmod +x /home/*.sh &&
       /home/replace-basehref.sh /var/www/html/config.ttl $$BASEHREFDEV &&
       /home/addTwigFiles.sh &&
       /usr/sbin/apache2ctl -D FOREGROUND"

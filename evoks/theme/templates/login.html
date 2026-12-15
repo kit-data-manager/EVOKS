@@ -10,10 +10,6 @@
     {% tailwind_css %}
 
 </head>
-{% load static %}
-<form action="#" method="post"> {% csrf_token %}
-
-
 <body>
 
     <div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -30,7 +26,8 @@
                     </a>
                 </p>
             </div>
-            <form class="mt-8 space-y-6" action="#" method="POST">
+            <form class="mt-8 space-y-6" action="{% url 'login' %}" method="post">
+                {% csrf_token %}
                 <input type="hidden" name="remember" value="true">
                 <div class="rounded-md shadow-sm -space-y-px">
                     <div>
