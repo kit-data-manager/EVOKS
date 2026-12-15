@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Github Actions
 
+## [v0.9.4] - date 2026-12-15
+### Changed
+- Update CITATION.cff to version 0.9.4
+
 ## [v0.9.3] - date 2026-12-15
 ### Fixed
 - Add property for fixing CSRF errors while login to EVOKS
