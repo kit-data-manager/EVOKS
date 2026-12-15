@@ -67,10 +67,15 @@ class EvoksViewsTest(TestCase):
         c = Client(enforce_csrf_checks=True)
         response = c.get('/login')
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
 
         response = c.post(
             '/login',
-            dict(email='jhon@example.com', password='ok')
+            dict(
+                email='jhon@example.com',
+                password='ok',
+                csrfmiddlewaretoken=c.cookies['csrftoken'].value,
+            )
         )
         self.assertEqual(response.status_code, 302)
 
