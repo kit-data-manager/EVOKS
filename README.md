@@ -45,17 +45,15 @@ The main way to install EVOKS and its depending services is to build and run the
     user@localhost:/home/user/EVOKS$
     ```
 2. Copy .example.env and rename to .env
-3. Open .env and change the variables if desired, see
-[Overview of variables](#variables).
+3. Open .env and set `DJANGO_SECRET_KEY` to a generated secret key. If the key contains `$` or `#`, enclose the value in single quotes, for example `DJANGO_SECRET_KEY='generated-key'`. See the [overview of variables](#variables).
 
     **Caution** Change of Fuseki and Postgres credentials is strongly recommended, especially if it will be accessible from outside
 
-4. Open evoks/evoks/settings.py and change the SECRET_KEY. Use of a key generator like https://djecrety.ir/ is strongly recommended.
 4. Run `docker compose build`
 5. Run `docker compose up`
 6. Open PUBLICURL:PROXYPORT/EVOKS_URL (as set in .env), with default values http://localhost:9000/ in your browser (opening in Firefox not working currently)
 7. To open the vocabulary browser Skosmos, open PUBLICURL:PROXYPORT/skosmos-dev or PUBLICURL:PROXYPORT/skosmos-live
-11. To stop the services, run `docker compose down` and to restart `docker compose up`
+8. To stop the services, run `docker compose down` and to restart `docker compose up`
 
 ## Variables
 
@@ -65,6 +63,7 @@ The main way to install EVOKS and its depending services is to build and run the
 | PROXY_PORT        | 9000               | Port where the proxy is located                                                                                            | no                 |   |
 | PUBLICURL         | localhost          | (public) base URL under which the services will be reached ("http://" resp. "https://" is added automatically)             | no                 |   |
 | DJANGO_DEBUG      | False              | Enables detailed Django error pages; use only temporarily for troubleshooting, never in production                         | only for debugging |   |
+| DJANGO_SECRET_KEY |                    | Secret key used by Django; set a unique generated value and single-quote it in `.env` if it contains `$` or `#`             | yes                |   |
 | CSRF_TRUSTED_ORIGINS |                    | Optional comma-separated public origins for HTTPS/reverse-proxy deployments (include scheme, e.g. `https://evoks.example.org`) | only if needed |   |
 | EVOKS_MAIL        | example@example.de | Mailaddress for automatically sending notifications to the instance admin (typically the person who installed the service) | no                 |   |
 | FUSEKI_PASSWORD   | insecure_changeme  | Default fuseki password, change especially if not used locally                                                             | yes                |   |
