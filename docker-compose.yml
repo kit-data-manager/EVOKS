@@ -108,6 +108,7 @@ services:
       - frontnet
     environment:
       DJANGO_DEBUG: ${DJANGO_DEBUG:-False}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
       CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
     mem_limit: 1024M
     mem_reservation: 128M
